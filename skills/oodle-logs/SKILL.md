@@ -213,6 +213,19 @@ oodle logs query --body '{"index":"logs-*"}'
 oodle logs query -f query.json   # file must be valid NDJSON (exactly two lines)
 ```
 
+### Number of matching lines
+
+A search that returns lines has no `hits.total` unless the query sets `"track_total_hits": true`. The exact count reads the whole time range a second time, so ask for it only when you need the number. To count lines without reading them, use `"size": 0` with an aggregation (below); that response always has the count.
+
+```bash
+# CORRECT — 50 newest error lines and the exact number of error lines
+cat > query.ndjson <<'EOF'
+{"index": "logs-*"}
+{"track_total_hits": true, "query": {"match_phrase": {"message": "error"}}, "size": 50, "sort": [{"timestamp": {"order": "desc"}}]}
+EOF
+oodle logs query -f query.ndjson --start -1h -o json | jq '.responses[0].hits.total'
+```
+
 ### Aggregations
 
 Put OpenSearch aggregations in an `aggs` block. Set `"size": 0` when you need only the aggregation. Read the result with `jq '.responses[0].aggregations'`. The field names below are examples; confirm them with `oodle logs index-patterns`. Numeric aggregations need a numeric field, not text inside `message`.
