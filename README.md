@@ -1,6 +1,6 @@
 # Oodle Agent Skills
 
-Public repository of agent skills for the [Oodle](https://oodle.ai) observability platform. Each skill is a structured `SKILL.md` document that teaches AI coding assistants (Claude Code, Cursor, Codex, GitHub Copilot, Factory.ai, Gemini CLI, Windsurf, and the Oodle CLI itself) how to drive the [`oodle` CLI](https://github.com/oodle-ai/oodle-cli) correctly — with prescriptive rules, executable examples, and clear failure-handling guidance.
+[Oodle](https://oodle.ai) is observability built for agents. This repo holds Oodle's agent skills. Each skill is a structured `SKILL.md` document that teaches AI coding assistants (Claude Code, Cursor, Codex, GitHub Copilot, Factory.ai, Gemini CLI, Windsurf, and the Oodle CLI itself) how to drive the [`oodle` CLI](https://github.com/oodle-ai/oodle-cli) correctly, with prescriptive rules, executable examples, and clear failure-handling guidance.
 
 These skills are designed so that an AI assistant can:
 
@@ -28,6 +28,26 @@ These skills are designed so that an AI assistant can:
 | [oodle-o11y-review](skills/oodle-o11y-review/SKILL.md) | Left-side telemetry review — business context, cardinality, duplication, RED/USE/fan-out, alert-driven scrutiny |
 | [oodle-triage](skills/oodle-triage/SKILL.md) | Right-side triage — single-alert context gathering and windowed auto-triage with fingerprint dedup |
 
+## Quick start
+
+Two commands set up Oodle with your coding agent.
+
+1. Run the install script. It installs the `oodle` CLI and the Oodle skills at user level, so the skills work in every project. This needs Node.js 22.20 or later and git.
+
+   ```
+   curl -fsSL https://www.oodle.ai/install.sh | bash
+   ```
+
+   On Windows, use `npx skills add oodle-ai/agent-skills -g -y -a claude-code -a cursor -a codex`.
+
+2. In your agent chat, run the onboarding command.
+
+   ```
+   /oodle-onboarding
+   ```
+
+Your agent discovers your environment and integrates it with Oodle. Full steps are in the [quick start guide](https://docs.oodle.ai/quick-start/signup).
+
 ## Install
 
 ### Native plugin marketplaces (recommended — auto-updating)
@@ -42,6 +62,8 @@ Several agents can install this repo as a plugin straight from GitHub and **auto
 ```
 
 Update on demand with `/plugin marketplace update oodle-ai` (plugins otherwise auto-update in the background).
+
+Want Oodle's MCP server in Claude Code too? Install the `oodle` plugin from [oodle-ai/claude-code-plugin](https://github.com/oodle-ai/claude-code-plugin) instead. It connects the MCP server for your region and installs these skills and Oodle's discovery skill, so don't install both.
 
 **GitHub Copilot CLI** — also reads `.claude-plugin/marketplace.json` directly:
 
@@ -59,11 +81,13 @@ droid plugin install oodle-agent-skills@oodle-ai
 
 **Cursor** — reads `.cursor-plugin/marketplace.json`. Cursor onboards marketplaces through the GUI (no CLI add): Dashboard → **Plugins → Team Marketplaces → Add Marketplace → Import from Repo**, then paste `https://github.com/oodle-ai/agent-skills`. Requires the Cursor GitHub App on the repo; enable **Auto Refresh** to pull on push.
 
+**Gemini CLI.** Run `gemini extensions install https://github.com/oodle-ai/agent-skills`. Gemini CLI asks for your Oodle MCP server URL and an Oodle API key during the install. Copy both from the Model Context Protocol (MCP) tile on the Integrations page in Oodle.
+
 > **Codex** ships no separate plugin format — it reuses the Claude Code layout. Install Codex skills with `npx skills` below.
 
 ### Every agent: `npx skills`
 
-The [`skills`](https://github.com/obra/skills) installer works across coding agents. Pick your `-a` agent slug (`-g` = global/user-level, `-y` = no prompts):
+The [`skills`](https://github.com/vercel-labs/skills) installer works across coding agents. Pick your `-a` agent slug (`-g` = global/user-level, `-y` = no prompts):
 
 | Agent | Command |
 |-------|---------|
@@ -154,6 +178,10 @@ Rules in the skills are written prescriptively (`Run X` rather than `You can run
 - [Oodle CLI repo](https://github.com/oodle-ai/oodle-cli) — source of the `oodle` binary
 - [Oodle docs](https://docs.oodle.ai) — product documentation
 - [Issues](https://github.com/oodle-ai/agent-skills/issues) — report a problem or request a new skill
+
+## Read more
+
+[Agent debugging: finding the step that broke in a multi-step session](https://www.oodle.ai/articles/debug-multi-step-ai-agents), and [Matching LLM traces to your logs takes one shared OpenTelemetry trace id](https://www.oodle.ai/articles/llm-trace-log-correlation).
 
 ## License
 

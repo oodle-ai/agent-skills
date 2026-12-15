@@ -1,6 +1,6 @@
 ---
 name: oodle-o11y-context
-description: Defines the O11y Change Context manifest — the structured PR block that carries a change's observability intent (type, touched services, telemetry added/changed, guarding alerts, watch items, gaps) from authoring through review into production triage. Referenced by oodle-o11y-review and oodle-triage.
+description: Defines Oodle's O11y Change Context manifest, the structured PR block that carries a change's observability intent (type, touched services, telemetry added/changed, guarding alerts, watch items, gaps) from authoring through review into production triage. Referenced by oodle-o11y-review and oodle-triage. Use when writing the pull request description for a change that touches instrumented or service code.
 metadata:
   version: "1.0.0"
   author: oodle-ai

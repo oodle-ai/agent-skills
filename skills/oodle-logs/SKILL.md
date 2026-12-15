@@ -1,6 +1,6 @@
 ---
 name: oodle-logs
-description: Search, query, and aggregate log data using OpenSearch Query DSL, and discover available log index patterns.
+description: Search, query, and aggregate Oodle log data using OpenSearch Query DSL, and discover available log index patterns. Use when the user wants to find log lines in Oodle, count or group logs, or look for errors in a service's logs.
 metadata:
   version: "1.2.0"
   author: oodle-ai

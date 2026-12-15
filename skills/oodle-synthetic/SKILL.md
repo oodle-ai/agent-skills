@@ -1,6 +1,6 @@
 ---
 name: oodle-synthetic
-description: Create and manage Oodle synthetic monitors — HTTP and TCP health checks with expected status and latency, and configurable intervals.
+description: Create and manage Oodle synthetic monitors, HTTP and TCP health checks with expected status and latency, and configurable intervals. Use when the user wants Oodle to check that a URL or port is up, responds in time, or returns the right status code.
 metadata:
   version: "1.1.0"
   author: oodle-ai

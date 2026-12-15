@@ -1,6 +1,6 @@
 ---
 name: oodle-log-metrics
-description: Create and manage Oodle log-based metric rules — extract metrics from log streams using filters and labels. This is how to count, or alert on, values in log lines.
+description: Create and manage Oodle log-based metric rules. Extract metrics from log streams using filters and labels. This is how to count, or alert on, values in log lines. Use when the user wants a metric, chart or alert built from log lines in Oodle.
 metadata:
   version: "1.1.0"
   author: oodle-ai

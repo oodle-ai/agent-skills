@@ -1,6 +1,6 @@
 ---
 name: oodle-metrics
-description: Query Oodle metrics, discover labels and values, and build PromQL expressions using the label discovery workflow.
+description: Query Oodle metrics, discover labels and values, and build PromQL expressions using the label discovery workflow. Use when the user does not know a metric's exact name or labels, or asks a question about Oodle metrics in plain words.
 metadata:
   version: "1.1.0"
   author: oodle-ai

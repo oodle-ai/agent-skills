@@ -11,7 +11,7 @@
     {
       "name": "oodle-agent-skills",
       "source": ".",
-      "description": "Oodle observability skills — monitors, dashboards, alerting, metrics, traces, logs, drop rules, onboarding, and the o11y-in-SDLC workflow (context manifest, telemetry review, triage)."
+      "description": "Skills that teach coding agents to set up and use Oodle. The plugin also connects Cursor to Oodle's MCP server, to query logs, metrics, traces and agent traces."
     }
   ]
 }

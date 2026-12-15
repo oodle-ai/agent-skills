@@ -1,1 +1,27 @@
-{ "name": "oodle-agent-skills", "version": "1.1.0", "description": "Oodle observability platform skills for AI coding assistants" }
+{
+  "name": "oodle-agent-skills",
+  "version": "1.1.0",
+  "description": "Skills that teach coding agents to set up and use Oodle. The extension also connects Gemini CLI to Oodle's MCP server, to query logs, metrics, traces and agent traces.",
+  "mcpServers": {
+    "oodle": {
+      "httpUrl": "${OODLE_MCP_URL}",
+      "headers": {
+        "X-API-KEY": "${OODLE_API_KEY}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "Oodle MCP server URL",
+      "description": "Your Oodle MCP server URL, ending in /mcp/v1. Copy it from the Model Context Protocol (MCP) tile on the Integrations page in Oodle.",
+      "envVar": "OODLE_MCP_URL",
+      "sensitive": false
+    },
+    {
+      "name": "Oodle API key",
+      "description": "An Oodle API key. A Viewer key gives read-only tools.",
+      "envVar": "OODLE_API_KEY",
+      "sensitive": true
+    }
+  ]
+}

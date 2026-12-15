@@ -1,6 +1,6 @@
 ---
 name: oodle-dashboards
-description: Create, update, and manage Oodle dashboards and folders — safe deletion, panel preservation, and folder organization.
+description: Create, update, and manage Oodle dashboards and folders, with safe deletion, panel preservation, and folder organization. Use when the user wants to build or change an Oodle dashboard, move dashboards between folders, or delete one without losing panels.
 metadata:
   version: "1.1.0"
   author: oodle-ai

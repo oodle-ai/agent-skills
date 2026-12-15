@@ -1,0 +1,51 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Start here",
+      "description": "Oodle is observability built for agents. These skills set up Oodle with your coding agent and cover the oodle command line tool that most of the other skills drive.",
+      "skills": [
+        "oodle-onboarding",
+        "oodle-cli"
+      ]
+    },
+    {
+      "title": "Query",
+      "description": "Find and count Oodle logs, run PromQL on Oodle metrics, and search Oodle traces.",
+      "skills": [
+        "oodle-metrics",
+        "oodle-metrics-query",
+        "oodle-logs",
+        "oodle-traces"
+      ]
+    },
+    {
+      "title": "Alerts",
+      "description": "Create and tune Oodle monitors and synthetic checks, and route alerts to Slack, PagerDuty, email or a webhook.",
+      "skills": [
+        "oodle-monitors",
+        "oodle-alerting",
+        "oodle-synthetic"
+      ]
+    },
+    {
+      "title": "Dashboards and cost",
+      "description": "Build Oodle dashboards, turn log lines into metrics, and drop high-volume metrics to cut ingestion cost.",
+      "skills": [
+        "oodle-dashboards",
+        "oodle-log-metrics",
+        "oodle-drop-rules"
+      ]
+    },
+    {
+      "title": "Code review and triage",
+      "description": "Carry a change's observability intent from the pull request through code review into triage of production alerts with Oodle.",
+      "skills": [
+        "oodle-o11y-context",
+        "oodle-o11y-review",
+        "oodle-triage"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: oodle-drop-rules
-description: Create and manage Oodle metric drop rules — reduce ingestion cost by dropping high-volume, low-value metrics.
+description: Create and manage Oodle metric drop rules to reduce ingestion cost by dropping high-volume, low-value metrics. Use when metric ingestion costs too much, a metric has too many series, or the user wants Oodle to stop ingesting a metric.
 metadata:
   version: "1.1.0"
   author: oodle-ai

@@ -1,7 +1,8 @@
 ---
 name: oodle-onboarding
 description: This skill should be used when the user asks to "set up oodle integration", "onboard to oodle", "integrate kubernetes with oodle", "connect AWS to oodle", "install oodle collector", or mentions setting up observability with Oodle. Discovers the environment, recommends matching integrations from available setup specs, asks every open question first, changes the customer's code and config for the setup, hands the deploy to the user, and verifies the data. Not for querying existing metrics, logs, or traces (use /oodle-metrics-query, /oodle-logs, /oodle-traces instead).
-version: 1.0.0
+metadata:
+  version: "1.0.0"
 ---
 
 # Oodle Onboarding — Integration Setup

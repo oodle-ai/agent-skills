@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "oodle": {
+      "url": "${OODLE_MCP_URL}",
+      "headers": {
+        "X-API-KEY": "${OODLE_API_KEY}"
+      }
+    }
+  }
+}
