@@ -1,6 +1,6 @@
 ---
 name: oodle-cli
-description: Core Oodle CLI usage — auth, output formats, time flags, file input, and common patterns for all oodle commands.
+description: Core Oodle CLI usage, covering auth, output formats, time flags, file input, and common patterns for all oodle commands. Use when running any oodle command, setting up Oodle credentials, or getting JSON output from Oodle for a script or CI job.
 metadata:
   version: "1.1.0"
   author: oodle-ai

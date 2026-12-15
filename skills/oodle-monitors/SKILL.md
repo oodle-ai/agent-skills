@@ -1,6 +1,6 @@
 ---
 name: oodle-monitors
-description: Create, update, and manage Oodle monitors — alerting thresholds, query scoping, and best practices to avoid alert fatigue.
+description: Create, update, and manage Oodle monitors, with alerting thresholds, query scoping, and best practices to avoid alert fatigue. Use when the user wants a new alert in Oodle, wants to change an alert's threshold, or has an alert that fires too often.
 metadata:
   version: "1.1.0"
   author: oodle-ai

@@ -1,6 +1,6 @@
 ---
 name: oodle-traces
-description: Search and analyze Oodle traces by service, operation, duration, and error status, and run TraceQL searches and metrics.
+description: Search and analyze Oodle traces by service, operation, duration, and error status, and run TraceQL searches and metrics. Use when the user wants to find slow or failing requests, look up a trace by its ID, or see error rates by service from traces.
 metadata:
   version: "1.1.0"
   author: oodle-ai

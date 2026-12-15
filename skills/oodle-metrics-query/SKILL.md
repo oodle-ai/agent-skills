@@ -1,6 +1,6 @@
 ---
 name: oodle-metrics-query
-description: Execute PromQL instant and range queries against Oodle metrics using the Prometheus-compatible query API.
+description: Execute PromQL instant and range queries against Oodle metrics using the Prometheus-compatible query API. Use when the user has a PromQL expression to run, or needs a metric's current value or its values over a time range.
 metadata:
   version: "1.1.0"
   author: oodle-ai

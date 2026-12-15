@@ -1,6 +1,6 @@
 ---
 name: oodle-alerting
-description: Manage Oodle notifiers, notification policies, and muting rules — routing alerts to the right channels and silencing during maintenance.
+description: Manage Oodle notifiers, notification policies, and muting rules, routing alerts to the right channels and silencing during maintenance. Use when the user wants Oodle alerts sent to Slack, PagerDuty, email or a webhook, wants to change how alerts are routed, or needs to mute alerts for a maintenance window.
 metadata:
   version: "1.1.0"
   author: oodle-ai

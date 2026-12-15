@@ -1,12 +1,47 @@
 {
   "name": "oodle-agent-skills",
   "displayName": "Oodle Skills",
-  "description": "Oodle observability platform skills for AI coding assistants",
+  "description": "Skills that teach coding agents to set up and use Oodle. The plugin also connects Cursor to Oodle's MCP server, to query logs, metrics, traces and agent traces.",
   "version": "1.1.0",
-  "author": { "name": "Oodle", "email": "support@oodle.ai" },
+  "author": {
+    "name": "Oodle",
+    "email": "support@oodle.ai"
+  },
   "homepage": "https://github.com/oodle-ai/agent-skills",
   "repository": "https://github.com/oodle-ai/agent-skills",
   "license": "MIT",
-  "keywords": ["oodle","observability","monitoring","alerting","metrics","traces","ai-agent","skills"],
-  "skills": "./skills/"
+  "logo": "assets/oodle-icon.png",
+  "keywords": [
+    "oodle",
+    "observability",
+    "monitoring",
+    "alerting",
+    "metrics",
+    "traces",
+    "logs",
+    "mcp",
+    "ai-agent",
+    "skills"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.cursor-mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "OODLE_MCP_URL": {
+        "type": "string",
+        "title": "Oodle MCP server URL",
+        "description": "Your Oodle MCP server URL, ending in /mcp/v1. Copy it from the Model Context Protocol (MCP) tile on the Integrations page in Oodle."
+      },
+      "OODLE_API_KEY": {
+        "type": "string",
+        "title": "Oodle API key",
+        "description": "An Oodle API key. A Viewer key gives read-only tools."
+      }
+    },
+    "required": [
+      "OODLE_MCP_URL",
+      "OODLE_API_KEY"
+    ]
+  }
 }
