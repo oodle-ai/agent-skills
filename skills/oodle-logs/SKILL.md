@@ -159,6 +159,7 @@ Search log data using the OpenSearch-compatible multi-search API. The request bo
 - Use `--start` and `--end` flags for time range filtering. Values can be epoch milliseconds (e.g., `1716825600000`), RFC 3339 (e.g., `2026-01-02T00:00:00Z`), `now`, or relative expressions (e.g., `-1h`, `-24h`, `-7d`).
 - **`--start` defaults to `-1h` and `--end` defaults to `now`**. If you are searching for data older than 1 hour, you **must** pass an explicit `--start` or the query will silently return 0 results.
 - Do **not** put range filters on `timestamp` in the query body — the CLI auto-injects a `timestamp` range filter from `--start`/`--end`.
+- Sort log lines on `timestamp` only: `"sort": [{"timestamp": {"order": "desc"}}]`. The time of a log line is in `timestamp`, not in `@timestamp`. A sort on any other field, such as `@timestamp`, cannot stop early and reads every line in the time range, so it is slow.
 
 ```bash
 # CORRECT — basic query (searches last 1 hour by default)
@@ -205,6 +206,14 @@ cat > query.ndjson <<'EOF'
 EOF
 # The CLI already injects a timestamp range from --start/--end. In-query range filters conflict.
 # FIX: use --start and --end flags instead.
+
+# WRONG — sorting on @timestamp or another field that is not timestamp
+cat > query.ndjson <<'EOF'
+{"index": "logs-*"}
+{"query": {"match_phrase": {"message": "error"}}, "size": 50, "sort": [{"@timestamp": {"order": "asc"}}]}
+EOF
+# The query reads every line in the time range, so it is slow.
+# FIX: use "sort": [{"timestamp": {"order": "asc"}}].
 
 # WRONG — passing the query inline without -f
 oodle logs query --body '{"index":"logs-*"}'
