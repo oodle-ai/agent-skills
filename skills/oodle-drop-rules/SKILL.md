@@ -110,10 +110,15 @@ oodle drop-rules create -f rule.json
 ### Widening a rule
 
 ```bash
-# ✅ CORRECT — get → change filters → update
+# ✅ CORRECT — get → change only the env matcher → check → update
 oodle drop-rules get dr_123 -o json > rule.json
-jq '.filters = [{"type": 2, "name": "env", "value": "staging|dev"}]' rule.json > rule.new.json
+jq '(.filters[] | select(.name == "env")) |= {"type": 2, "name": "env", "value": "staging|dev"}' rule.json > rule.new.json
+diff <(jq .filters rule.json) <(jq .filters rule.new.json)   # only env should change
 oodle drop-rules update dr_123 -f rule.new.json
+
+# ❌ WRONG — replaces every filter; a service matcher is lost and the rule
+# now drops the metric for all services in staging and dev
+jq '.filters = [{"type": 2, "name": "env", "value": "staging|dev"}]' rule.json > rule.new.json
 
 # ❌ WRONG — partial payload nulls metric_name and filters
 oodle drop-rules update dr_123 -f <(echo '{"filters":[]}')
