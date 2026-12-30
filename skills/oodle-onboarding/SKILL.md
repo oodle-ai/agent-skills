@@ -63,7 +63,7 @@ Follow this sequence for every integration onboarding request. You change the cu
 
 1. **Identify the integration type.** If the user named one (e.g., "kubernetes", "aws-cloudwatch"), use it. Otherwise, run environment discovery to detect present infrastructure and recommend matching integrations (see `references/environment-discovery.md`).
 2. **Fetch available setup specs** — run `oodle integrations list-setup-specs -o json` (no auth required) to confirm the type exists and cross-reference against discovery results.
-3. **Fetch the setup spec** — run `oodle integrations get-setup-spec <type-lowercase> -o json`. When the CLI (0.20.0 or later) is logged in, it fills the Oodle values of the instance (instance ID, collector domains); the `filledValues` field names them. If the output has no `filledValues`, take the values from `oodle auth status -o json` and `oodle integrations list -o json`. Only `{{apiKey}}` and the values of the customer's own system stay placeholders. For the API key, run `oodle api-keys list -o json`, or `oodle api-keys create --name <name> --scopes <scopes>` when none fits. The spec is the **blueprint**, not a rigid script.
+3. **Fetch the setup spec** — run `oodle integrations get-setup-spec <type-lowercase> -o json`. When the CLI (0.20.0 or later) is logged in, it fills the Oodle values of the instance (instance ID, collector domains); the `filledValues` field names them. If the output has no `filledValues`, take the values from `oodle auth status -o json` and `oodle integrations list -o json`. Only `{{apiKey}}` and the values of the customer's own system stay placeholders. For the API key, run `oodle api-keys list -o json`, or `oodle api-keys create --name <name> --scopes "" --roles <role>` when none fits. The spec is the **blueprint**, not a rigid script.
 4. **Discover the environment in depth** — probe the codebase, running services, existing configs, and how changes reach production (IaC, pipeline, Helm release). See `references/environment-discovery.md` and `references/infrastructure-as-code.md`.
 5. **Ask every open question before you change anything.** List each decision that the repo does not settle and each value you could not find. Ask them all in one message, with your recommended answer for each. If an answer opens new questions, ask those in the next round. Stop when nothing is open. Then show the plan (what changes, in which files) and wait for the user to agree. See "Questions" below.
 6. **Change the code, not the system** — edit the files that define the system: app code, IaC, Helm values, task definitions, compose files. Follow the spec's steps and adapt them to what discovery found. Run only checks that change nothing (`terraform validate`, `helm template`, `cdk synth`, a build, a test). Review `references/gotchas.md` first.
@@ -105,7 +105,7 @@ The customer owns their deploys: their pipeline, approvals and rollback. A deplo
 | List configured integrations | `oodle integrations list -o json` | Yes |
 | List configured integrations (table) | `oodle integrations list` | Yes |
 | List API keys | `oodle api-keys list -o json` | Yes |
-| Create API key | `oodle api-keys create --name <name> --scopes <scopes> -o json` | Yes |
+| Create API key | `oodle api-keys create --name <name> --scopes "" --roles <role> -o json` | Yes |
 
 Aliases: `oodle integration`, `oodle integ`
 
